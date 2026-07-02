@@ -1,0 +1,519 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Restaurant Food API",
+    "version": "1.0.0",
+    "description": "API documentation for Restaurant Food App"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080"
+    }
+  ],
+  "paths": {
+    "/api/v1/user/get-user": {
+      "get": {
+        "summary": "Get logged-in user details",
+        "tags": [
+          "User"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User details fetched successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/user/update-user": {
+      "put": {
+        "summary": "Update user profile",
+        "tags": [
+          "User"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User updated successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/user/reset-password": {
+      "post": {
+        "summary": "Reset user password",
+        "tags": [
+          "User"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Password reset successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/user/update-password": {
+      "post": {
+        "summary": "Update user password",
+        "tags": [
+          "User"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Password updated successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/user/delete/{id}": {
+      "delete": {
+        "summary": "Delete user",
+        "tags": [
+          "User"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User deleted successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/test/test-user": {
+      "get": {
+        "summary": "Test user API",
+        "tags": [
+          "Test"
+        ],
+        "responses": {
+          "200": {
+            "description": "Test API executed successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/restaurant/create": {
+      "post": {
+        "summary": "Create a new restaurant",
+        "tags": [
+          "Restaurant"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Restaurant created successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/restaurant/get-all": {
+      "get": {
+        "summary": "Get all restaurants",
+        "tags": [
+          "Restaurant"
+        ],
+        "responses": {
+          "200": {
+            "description": "Restaurants fetched successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/restaurant/get-by-id/{id}": {
+      "get": {
+        "summary": "Get restaurant by ID",
+        "tags": [
+          "Restaurant"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restaurant fetched successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/restaurant/delete/{id}": {
+      "delete": {
+        "summary": "Delete restaurant",
+        "tags": [
+          "Restaurant"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restaurant deleted successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/order/placeorder": {
+      "post": {
+        "summary": "Place a new order",
+        "tags": [
+          "Order"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Order placed successfully"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/v1/order/orderstatus/{id}": {
+      "post": {
+        "summary": "Update order status (Admin only)",
+        "tags": [
+          "Order"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Order status updated successfully"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Admin access required"
+          }
+        }
+      }
+    },
+    "/api/v1/food/create": {
+      "post": {
+        "summary": "Create a new food item",
+        "tags": [
+          "Food"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Food created successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/food/get-all": {
+      "get": {
+        "summary": "Get all food items",
+        "tags": [
+          "Food"
+        ],
+        "responses": {
+          "200": {
+            "description": "Food list fetched successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/food/get-by-id/{id}": {
+      "get": {
+        "summary": "Get food by ID",
+        "tags": [
+          "Food"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Food fetched successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/food/get-by-restaurant-id/{id}": {
+      "get": {
+        "summary": "Get foods by restaurant ID",
+        "tags": [
+          "Food"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Foods fetched successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/food/update/{id}": {
+      "put": {
+        "summary": "Update food item",
+        "tags": [
+          "Food"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Food updated successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/food/delete/{id}": {
+      "delete": {
+        "summary": "Delete food item",
+        "tags": [
+          "Food"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Food deleted successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/category/create": {
+      "post": {
+        "summary": "Create a new category",
+        "tags": [
+          "Category"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Category created successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/category/get-all": {
+      "get": {
+        "summary": "Get all categories",
+        "tags": [
+          "Category"
+        ],
+        "responses": {
+          "200": {
+            "description": "Categories fetched successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/category/update/{id}": {
+      "put": {
+        "summary": "Update category",
+        "tags": [
+          "Category"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Category updated successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/category/delete/{id}": {
+      "delete": {
+        "summary": "Delete category",
+        "tags": [
+          "Category"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Category deleted successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "summary": "Register a new user",
+        "tags": [
+          "Authentication"
+        ],
+        "responses": {
+          "201": {
+            "description": "User registered successfully"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "summary": "Login user",
+        "tags": [
+          "Authentication"
+        ],
+        "responses": {
+          "200": {
+            "description": "Login successful"
+          },
+          "401": {
+            "description": "Invalid credentials"
+          }
+        }
+      }
+    }
+  },
+  "components": {},
+  "tags": []
+}

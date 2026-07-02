@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Restaurant Food API Docs</title>
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/swagger-ui-dist/swagger-ui.css" />
+
+    <style>
+      body {
+        margin: 0;
+        background: #0d1117;
+      }
+
+      .topbar {
+        display: none;
+      }
+
+      .swagger-ui {
+        filter: invert(88%) hue-rotate(180deg);
+      }
+
+      .swagger-ui img,
+      .swagger-ui svg {
+        filter: invert(100%) hue-rotate(180deg);
+      }
+
+      .back {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 12px 22px;
+        background: #2563eb;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 10px;
+        z-index: 999;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+
+  <body>
+    <a class="back" href="index.html">⬅ Home</a>
+
+    <div id="swagger-ui"></div>
+
+    <script src="https://unpkg.com/swagger-ui-dist/swagger-ui-bundle.js"></script>
+
+    <script>
+      window.onload = () => {
+        SwaggerUIBundle({
+          url: "./openapi.json",
+
+          dom_id: "#swagger-ui",
+
+          deepLinking: true,
+        });
+      };
+    </script>
+  </body>
+</html>
