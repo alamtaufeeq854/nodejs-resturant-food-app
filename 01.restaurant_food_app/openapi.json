@@ -13,7 +13,8 @@
   "paths": {
     "/api/v1/user/get-user": {
       "get": {
-        "summary": "Get logged-in user details",
+        "summary": "Get logged-in user",
+        "description": "Retrieve the profile details of the authenticated user.",
         "tags": [
           "User"
         ],
@@ -24,7 +25,25 @@
         ],
         "responses": {
           "200": {
-            "description": "User details fetched successfully"
+            "description": "User fetched successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "mesage": "User successfully found",
+                  "user": {
+                    "_id": "686274ab2d93d70dbf2f7445",
+                    "userName": "Taufeeq Alam",
+                    "email": "taufeeq@gmail.com",
+                    "phone": "9876543210",
+                    "address": "Sasaram, Bihar"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found."
           }
         }
       }
@@ -32,6 +51,7 @@
     "/api/v1/user/update-user": {
       "put": {
         "summary": "Update user profile",
+        "description": "Update the authenticated user's profile information.",
         "tags": [
           "User"
         ],
@@ -40,16 +60,49 @@
             "bearerAuth": []
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "userName": {
+                    "type": "string",
+                    "example": "Taufeeq Alam"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "example": "9876543210"
+                  },
+                  "address": {
+                    "type": "string",
+                    "example": "Sasaram, Bihar"
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "description": "User updated successfully"
+            "description": "User updated successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "mesage": "user successfully Updated"
+                }
+              }
+            }
           }
         }
       }
     },
     "/api/v1/user/reset-password": {
       "post": {
-        "summary": "Reset user password",
+        "summary": "Reset password",
+        "description": "Reset user password using email and passkey.",
         "tags": [
           "User"
         ],
@@ -58,16 +111,57 @@
             "bearerAuth": []
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "newPassword",
+                  "passkey"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "example": "taufeeq@gmail.com"
+                  },
+                  "newPassword": {
+                    "type": "string",
+                    "example": "Password@123"
+                  },
+                  "passkey": {
+                    "type": "string",
+                    "example": "admin123"
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "description": "Password reset successfully"
+            "description": "Password reset successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "mesage": "your Password is reset"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Invalid email or passkey."
           }
         }
       }
     },
     "/api/v1/user/update-password": {
       "post": {
-        "summary": "Update user password",
+        "summary": "Update password",
+        "description": "Change password for the authenticated user.",
         "tags": [
           "User"
         ],
@@ -76,9 +170,44 @@
             "bearerAuth": []
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "oldPassword",
+                  "newPassword"
+                ],
+                "properties": {
+                  "oldPassword": {
+                    "type": "string",
+                    "example": "Password@123"
+                  },
+                  "newPassword": {
+                    "type": "string",
+                    "example": "NewPassword@123"
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "description": "Password updated successfully"
+            "description": "Password updated successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "mesage": "your Password is updated"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Invalid old password."
           }
         }
       }
@@ -86,6 +215,7 @@
     "/api/v1/user/delete/{id}": {
       "delete": {
         "summary": "Delete user",
+        "description": "Delete a user by ID.",
         "tags": [
           "User"
         ],
@@ -100,26 +230,50 @@
             "name": "id",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "example": "686274ab2d93d70dbf2f7445"
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "User deleted successfully"
+            "description": "User deleted successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "User Successfully Deleted"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found."
           }
         }
       }
     },
     "/api/v1/test/test-user": {
       "get": {
-        "summary": "Test user API",
+        "summary": "Test User API",
+        "description": "Test endpoint to verify that the API server is running and responding correctly.",
         "tags": [
           "Test"
         ],
         "responses": {
           "200": {
-            "description": "Test API executed successfully"
+            "description": "Test API executed successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "test User Data API"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error."
           }
         }
       }
@@ -127,6 +281,7 @@
     "/api/v1/restaurant/create": {
       "post": {
         "summary": "Create a new restaurant",
+        "description": "Create a new restaurant.",
         "tags": [
           "Restaurant"
         ],
@@ -135,9 +290,98 @@
             "bearerAuth": []
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "coords"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "example": "Domino's Pizza"
+                  },
+                  "foods": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": [
+                      "686274ab2d93d70dbf2f7445"
+                    ]
+                  },
+                  "time": {
+                    "type": "string",
+                    "example": "30-40 min"
+                  },
+                  "imageUrl": {
+                    "type": "string",
+                    "example": "https://example.com/restaurant.jpg"
+                  },
+                  "pickup": {
+                    "type": "boolean",
+                    "example": true
+                  },
+                  "delivery": {
+                    "type": "boolean",
+                    "example": true
+                  },
+                  "isOpen": {
+                    "type": "boolean",
+                    "example": true
+                  },
+                  "logoUrl": {
+                    "type": "string",
+                    "example": "https://example.com/logo.png"
+                  },
+                  "rating": {
+                    "type": "number",
+                    "example": 4.5
+                  },
+                  "ratingCount": {
+                    "type": "number",
+                    "example": 150
+                  },
+                  "code": {
+                    "type": "string",
+                    "example": "REST101"
+                  },
+                  "coords": {
+                    "type": "object",
+                    "properties": {
+                      "latitude": {
+                        "type": "number",
+                        "example": 24.949036
+                      },
+                      "longitude": {
+                        "type": "number",
+                        "example": 84.012695
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
-            "description": "Restaurant created successfully"
+            "description": "Restaurant created successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Restaurant Created Successfully"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Validation or server error."
           }
         }
       }
@@ -145,12 +389,34 @@
     "/api/v1/restaurant/get-all": {
       "get": {
         "summary": "Get all restaurants",
+        "description": "Retrieve all restaurants.",
         "tags": [
           "Restaurant"
         ],
         "responses": {
           "200": {
-            "description": "Restaurants fetched successfully"
+            "description": "Restaurants fetched successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "totalCount": 2,
+                  "restaurants": [
+                    {
+                      "title": "Domino's Pizza",
+                      "rating": 4.5
+                    },
+                    {
+                      "title": "KFC",
+                      "rating": 4.3
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Restaurant not found."
           }
         }
       }
@@ -158,6 +424,7 @@
     "/api/v1/restaurant/get-by-id/{id}": {
       "get": {
         "summary": "Get restaurant by ID",
+        "description": "Retrieve restaurant details by ID.",
         "tags": [
           "Restaurant"
         ],
@@ -173,7 +440,23 @@
         ],
         "responses": {
           "200": {
-            "description": "Restaurant fetched successfully"
+            "description": "Restaurant fetched successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "restaurant": {
+                    "_id": "686274ab2d93d70dbf2f7445",
+                    "title": "Domino's Pizza",
+                    "rating": 4.5,
+                    "delivery": true
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Restaurant not found."
           }
         }
       }
@@ -181,6 +464,7 @@
     "/api/v1/restaurant/delete/{id}": {
       "delete": {
         "summary": "Delete restaurant",
+        "description": "Delete a restaurant by its ID.",
         "tags": [
           "Restaurant"
         ],
@@ -201,7 +485,18 @@
         ],
         "responses": {
           "200": {
-            "description": "Restaurant deleted successfully"
+            "description": "Restaurant deleted successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Restaurant deleted Sucessfully"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Restaurant not found."
           }
         }
       }
@@ -209,6 +504,7 @@
     "/api/v1/order/placeorder": {
       "post": {
         "summary": "Place a new order",
+        "description": "Creates a new order for the authenticated user.",
         "tags": [
           "Order"
         ],
@@ -217,19 +513,82 @@
             "bearerAuth": []
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "cart"
+                ],
+                "properties": {
+                  "cart": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "_id": {
+                          "type": "string",
+                          "example": "686274ab2d93d70dbf2f7445"
+                        },
+                        "price": {
+                          "type": "number",
+                          "example": 299
+                        }
+                      }
+                    }
+                  },
+                  "payment": {
+                    "type": "object",
+                    "properties": {
+                      "method": {
+                        "type": "string",
+                        "example": "Cash on Delivery"
+                      },
+                      "status": {
+                        "type": "string",
+                        "example": "Pending"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
-            "description": "Order placed successfully"
+            "description": "Order placed successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Order Placed Successfully",
+                  "newOrder": {
+                    "foods": [
+                      "686274ab2d93d70dbf2f7445",
+                      "686274ab2d93d70dbf2f7446"
+                    ],
+                    "payment": 498,
+                    "buyer": "6a43e4a812a160bd71470a70",
+                    "status": "preparing",
+                    "_id": "6a43e84812a160bd71470a74"
+                  }
+                }
+              }
+            }
           },
-          "401": {
-            "description": "Unauthorized"
+          "500": {
+            "description": "Validation or server error."
           }
         }
       }
     },
     "/api/v1/order/orderstatus/{id}": {
       "post": {
-        "summary": "Update order status (Admin only)",
+        "summary": "Update order status",
+        "description": "Allows an admin to update the status of an existing order.",
         "tags": [
           "Order"
         ],
@@ -245,18 +604,54 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "example": "6a434c7d2b9d7b77caa108ee"
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "example": "Prepared"
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "description": "Order status updated successfully"
+            "description": "Order status updated successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Order status Updated"
+                }
+              }
+            }
           },
-          "401": {
-            "description": "Unauthorized"
+          "404": {
+            "description": "Order not found.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": false,
+                  "message": "Order not found"
+                }
+              }
+            }
           },
-          "403": {
-            "description": "Admin access required"
+          "500": {
+            "description": "Internal server error."
           }
         }
       }
@@ -264,6 +659,7 @@
     "/api/v1/food/create": {
       "post": {
         "summary": "Create a new food item",
+        "description": "Create a new food item for a restaurant.",
         "tags": [
           "Food"
         ],
@@ -272,9 +668,94 @@
             "bearerAuth": []
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "description",
+                  "price",
+                  "restaurant"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "example": "Chicken Burger"
+                  },
+                  "description": {
+                    "type": "string",
+                    "example": "Crispy chicken burger with cheese."
+                  },
+                  "price": {
+                    "type": "number",
+                    "example": 199
+                  },
+                  "imageUrl": {
+                    "type": "string",
+                    "example": "https://example.com/burger.jpg"
+                  },
+                  "foodTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": [
+                      "Burger",
+                      "Fast Food"
+                    ]
+                  },
+                  "category": {
+                    "type": "string",
+                    "example": "686274ab2d93d70dbf2f7445"
+                  },
+                  "code": {
+                    "type": "string",
+                    "example": "BURGER101"
+                  },
+                  "isAvailable": {
+                    "type": "boolean",
+                    "example": true
+                  },
+                  "restaurant": {
+                    "type": "string",
+                    "example": "686274ab2d93d70dbf2f7448"
+                  },
+                  "rating": {
+                    "type": "number",
+                    "example": 4.5
+                  },
+                  "ratingCount": {
+                    "type": "number",
+                    "example": 150
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
-            "description": "Food created successfully"
+            "description": "Food created successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "New Food Item Created",
+                  "newFood": {
+                    "_id": "686274ab2d93d70dbf2f7445",
+                    "title": "Chicken Burger",
+                    "price": 199,
+                    "restaurant": "686274ab2d93d70dbf2f7448"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Validation or server error."
           }
         }
       }
@@ -282,12 +763,34 @@
     "/api/v1/food/get-all": {
       "get": {
         "summary": "Get all food items",
+        "description": "Retrieve all food items.",
         "tags": [
           "Food"
         ],
         "responses": {
           "200": {
-            "description": "Food list fetched successfully"
+            "description": "Food list fetched successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "totalFoods": 2,
+                  "foods": [
+                    {
+                      "title": "Chicken Burger",
+                      "price": 199
+                    },
+                    {
+                      "title": "Veg Pizza",
+                      "price": 299
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Food not found."
           }
         }
       }
@@ -295,6 +798,7 @@
     "/api/v1/food/get-by-id/{id}": {
       "get": {
         "summary": "Get food by ID",
+        "description": "Retrieve a single food item using its ID.",
         "tags": [
           "Food"
         ],
@@ -310,7 +814,22 @@
         ],
         "responses": {
           "200": {
-            "description": "Food fetched successfully"
+            "description": "Food fetched successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Food Successfully Found",
+                  "food": {
+                    "title": "Chicken Burger",
+                    "price": 199
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Food not found."
           }
         }
       }
@@ -318,6 +837,7 @@
     "/api/v1/food/get-by-restaurant-id/{id}": {
       "get": {
         "summary": "Get foods by restaurant ID",
+        "description": "Retrieve all food items of a specific restaurant.",
         "tags": [
           "Food"
         ],
@@ -333,7 +853,26 @@
         ],
         "responses": {
           "200": {
-            "description": "Foods fetched successfully"
+            "description": "Foods fetched successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Food Successfully Found",
+                  "foodRestaurant": [
+                    {
+                      "title": "Chicken Burger"
+                    },
+                    {
+                      "title": "Veg Pizza"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Food not found with this restaurant."
           }
         }
       }
@@ -341,6 +880,7 @@
     "/api/v1/food/update/{id}": {
       "put": {
         "summary": "Update food item",
+        "description": "Update an existing food item.",
         "tags": [
           "Food"
         ],
@@ -359,9 +899,40 @@
             }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "example": "Chicken Burger Deluxe"
+                  },
+                  "price": {
+                    "type": "number",
+                    "example": 249
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "description": "Food updated successfully"
+            "description": "Food updated successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Food Successfully Updated"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Food not found."
           }
         }
       }
@@ -369,6 +940,7 @@
     "/api/v1/food/delete/{id}": {
       "delete": {
         "summary": "Delete food item",
+        "description": "Delete a food item using its ID.",
         "tags": [
           "Food"
         ],
@@ -389,7 +961,18 @@
         ],
         "responses": {
           "200": {
-            "description": "Food deleted successfully"
+            "description": "Food deleted successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Food Successfully Deleted"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Food not found."
           }
         }
       }
@@ -397,6 +980,7 @@
     "/api/v1/category/create": {
       "post": {
         "summary": "Create a new category",
+        "description": "Creates a new food category.",
         "tags": [
           "Category"
         ],
@@ -405,9 +989,48 @@
             "bearerAuth": []
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "title"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "example": "Fast Food"
+                  },
+                  "imageUrl": {
+                    "type": "string",
+                    "example": "https://example.com/category.jpg"
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
-            "description": "Category created successfully"
+            "description": "Category created successfully",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Category Created Successfully",
+                  "newCategory": {
+                    "_id": "686274ab2d93d70dbf2f7445",
+                    "title": "Fast Food",
+                    "imageUrl": "https://example.com/category.jpg"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Validation or server error"
           }
         }
       }
@@ -415,12 +1038,36 @@
     "/api/v1/category/get-all": {
       "get": {
         "summary": "Get all categories",
+        "description": "Retrieve all available food categories.",
         "tags": [
           "Category"
         ],
         "responses": {
           "200": {
-            "description": "Categories fetched successfully"
+            "description": "Categories fetched successfully",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "totalCategory": 2,
+                  "categories": [
+                    {
+                      "_id": "686274ab2d93d70dbf2f7445",
+                      "title": "Fast Food",
+                      "imageUrl": "https://example.com/category.jpg"
+                    },
+                    {
+                      "_id": "686274ab2d93d70dbf2f7446",
+                      "title": "Chinese",
+                      "imageUrl": "https://example.com/chinese.jpg"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Category not found"
           }
         }
       }
@@ -428,6 +1075,7 @@
     "/api/v1/category/update/{id}": {
       "put": {
         "summary": "Update category",
+        "description": "Update an existing category.",
         "tags": [
           "Category"
         ],
@@ -446,9 +1094,48 @@
             }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "title"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "example": "Fast Food"
+                  },
+                  "imageUrl": {
+                    "type": "string",
+                    "example": "https://example.com/new-image.jpg"
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "description": "Category updated successfully"
+            "description": "Category updated successfully",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Category updated Successfully",
+                  "category": {
+                    "_id": "686274ab2d93d70dbf2f7445",
+                    "title": "Fast Food",
+                    "imageUrl": "https://example.com/new-image.jpg"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Category not found"
           }
         }
       }
@@ -456,6 +1143,7 @@
     "/api/v1/category/delete/{id}": {
       "delete": {
         "summary": "Delete category",
+        "description": "Delete a category by its ID.",
         "tags": [
           "Category"
         ],
@@ -476,7 +1164,18 @@
         ],
         "responses": {
           "200": {
-            "description": "Category deleted successfully"
+            "description": "Category deleted successfully",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Category Deleted Successfully"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Category not found"
           }
         }
       }
@@ -484,15 +1183,76 @@
     "/api/v1/auth/register": {
       "post": {
         "summary": "Register a new user",
+        "description": "Creates a new user account.",
         "tags": [
           "Authentication"
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "userName",
+                  "email",
+                  "password",
+                  "address",
+                  "phone",
+                  "passkey"
+                ],
+                "properties": {
+                  "userName": {
+                    "type": "string",
+                    "example": "Taufeeq Alam"
+                  },
+                  "email": {
+                    "type": "string",
+                    "example": "taufeeq@gmail.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "Password@123"
+                  },
+                  "address": {
+                    "type": "string",
+                    "example": "Sasaram, Bihar"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "example": "9876543210"
+                  },
+                  "passkey": {
+                    "type": "string",
+                    "example": "admin123"
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
-            "description": "User registered successfully"
+            "description": "User registered successfully",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "User Successfully Registered"
+                }
+              }
+            }
           },
-          "400": {
-            "description": "Bad request"
+          "500": {
+            "description": "Validation or server error",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": false,
+                  "message": "Email Already Registered Please Login !"
+                }
+              }
+            }
           }
         }
       }
@@ -500,15 +1260,75 @@
     "/api/v1/auth/login": {
       "post": {
         "summary": "Login user",
+        "description": "Authenticates a user and returns a JWT token.",
         "tags": [
           "Authentication"
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "example": "taufeeq@gmail.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "Password@123"
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "description": "Login successful"
+            "description": "Login successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "User SuccessFully Login",
+                  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.xxxxxxxxx",
+                  "user": {
+                    "_id": "686274ab2d93d70dbf2f7445",
+                    "userName": "Taufeeq Alam",
+                    "email": "taufeeq@gmail.com",
+                    "address": "Sasaram, Bihar",
+                    "phone": "9876543210"
+                  }
+                }
+              }
+            }
           },
-          "401": {
-            "description": "Invalid credentials"
+          "404": {
+            "description": "User not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": false,
+                  "message": "User not found"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Invalid credentials or server error",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": false,
+                  "message": "Invalid Password"
+                }
+              }
+            }
           }
         }
       }
